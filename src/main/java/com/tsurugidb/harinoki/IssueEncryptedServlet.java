@@ -52,15 +52,15 @@ public class IssueEncryptedServlet extends HttpServlet {
             try (var parser = factory.createParser(jsonText)) {
                 for (JsonToken token = parser.nextToken(); token != null; token = parser.nextToken()) {
                     if (token == JsonToken.VALUE_STRING) {
-                        if (parser.getCurrentName().equals("user")) {
+                        if (parser.currentName().equals("user")) {
                             user = parser.getText();
-                        } else if (parser.getCurrentName().equals("password")) {
+                        } else if (parser.currentName().equals("password")) {
                             password = parser.getText();
-                        } else if (parser.getCurrentName().equals("expiration_date")) {
+                        } else if (parser.currentName().equals("expiration_date")) {
                             expirationDate = parser.getText();
                         }
                     } else if (token == JsonToken.VALUE_NUMBER_INT) {
-                        if (parser.getCurrentName().equals("format_version")) {
+                        if (parser.currentName().equals("format_version")) {
                             var formatVersion = parser.getIntValue();
                             if (formatVersion > MAXIMUM_FORMAT_VERSION) {
                                 resp.setStatus(HttpServletResponse.SC_UNAUTHORIZED);

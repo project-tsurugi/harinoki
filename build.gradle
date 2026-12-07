@@ -3,7 +3,7 @@ plugins {
     id 'java-test-fixtures'
     id 'war'
     id 'checkstyle'
-    id 'com.github.spotbugs' version '5.2.5'
+    id 'com.github.spotbugs' version '6.5.15'
 }
 
 repositories {
@@ -47,6 +47,10 @@ checkstyle {
     if ('strict' == findProperty('checkMode')) {
         maxWarnings = 0
     }
+}
+
+spotbugs {
+    toolVersion = '4.8.2'
 }
 
 spotbugsMain {

@@ -43,14 +43,9 @@ test {
 }
 
 checkstyle {
-    toolVersion = '9.3'
     if ('strict' == findProperty('checkMode')) {
         maxWarnings = 0
     }
-}
-
-spotbugs {
-    toolVersion = '4.8.2'
 }
 
 spotbugsMain {

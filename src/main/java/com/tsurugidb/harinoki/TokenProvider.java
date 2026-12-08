@@ -78,13 +78,6 @@ public class TokenProvider {
             @Nonnull Algorithm algorithm,
             @Nonnull RSAPrivateKey privateKey,
             @Nonnull String publicKeyPem) {
-        Objects.requireNonNull(issuer);
-        Objects.requireNonNull(audience);
-        Objects.requireNonNull(accessExpiration);
-        Objects.requireNonNull(refreshExpiration);
-        Objects.requireNonNull(algorithm);
-        Objects.requireNonNull(privateKey);
-        Objects.requireNonNull(publicKeyPem);
         this.issuer = issuer;
         this.audience = audience;
         this.issuedAt = issuedAt;

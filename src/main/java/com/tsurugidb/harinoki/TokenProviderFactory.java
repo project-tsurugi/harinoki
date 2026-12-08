@@ -50,30 +50,62 @@ class TokenProviderFactory {
             "(?<time>[1-9][0-9]*)\\s*((?<hour>h(ours?)?)|(?<minute>min(utes?)?)|s(ec(onds?)?)?)?",
             Pattern.CASE_INSENSITIVE);
 
+    /**
+     * The key issuer.
+     */
     public static final String KEY_ISSUER = "tsurugi.jwt.claim_iss"; //$NON-NLS-1$
 
+    /**
+     * The claim audience.
+     */
     public static final String KEY_AUDIENCE = "tsurugi.jwt.claim_aud"; //$NON-NLS-1$
 
+    /**
+     * The private key file name.
+     */
     public static final String KEY_PRIVATE_KEY = "tsurugi.jwt.private_key_file"; //$NON-NLS-1$
 
+    /**
+     * The expiration period for the token access.
+     */
     public static final String KEY_ACCESS_EXPIRATION = "tsurugi.token.expiration"; //$NON-NLS-1$
 
+    /**
+     * The expiration period for the token refresh.
+     */
     public static final String KEY_REFRESH_EXPIRATION = "tsurugi.token.expiration_refresh"; //$NON-NLS-1$
 
+    /**
+     * The default issuer.
+     */
     public static final String DEFAULT_ISSUER = "harinoki"; //$NON-NLS-1$
 
+    /**
+     * The default claim audience.
+     */
     public static final String DEFAULT_AUDIENCE = "tsurugidb"; //$NON-NLS-1$
 
+    /**
+     * The default private key file name.
+     */
     public static final String DEFAULT_PRIVATE_KEY = "harinoki.pem"; //$NON-NLS-1$
 
+    /**
+     * The default expiration period for the token access.
+     */
     public static final Duration DEFAULT_ACCESS_EXPIRATION = Duration.ofSeconds(300);
 
+    /**
+     * The default expiration period for the token refresh.
+     */
     public static final Duration DEFAULT_REFRESH_EXPIRATION = Duration.ofHours(24);
 
     private Path propertyFilePath = null;
 
-    // cache of propertyFilePath.getParent()
-    // It is set to protected because the subclass writes to it during testing.
+    /**
+     * The cache of propertyFilePath.getParent().
+     * It is set to protected for testing purpose, as the subclass for tests write in it.
+     */
     protected Path base = null;
 
     private Properties properties = new Properties();
@@ -85,7 +117,7 @@ class TokenProviderFactory {
             if (propertyFile.startsWith(File.pathSeparator)) {
                 propertyFilePath = Path.of(propertyFile);
             } else {
-                propertyFilePath = Path.of("/", propertyFile);
+                propertyFilePath = Path.of(File.pathSeparator, propertyFile);
             }
             noError = true;
         }
